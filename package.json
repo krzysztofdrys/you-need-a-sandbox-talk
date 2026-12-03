@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "reveal.js": "6.0.2"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

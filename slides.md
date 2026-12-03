@@ -6,7 +6,7 @@
 
 ## Who was hurt by an agent doing stupid stuff?
 
-## What sandboxes have I tried?
+## A few options for a sandbox
 
 - my laptop (no sandbox),
 - Docker,
@@ -25,14 +25,13 @@
 
 > The primary trust boundary is the microVM. The agent has full control inside the VM, including sudo access. The VM boundary prevents the agent from reaching anything on your host except what is explicitly shared.
 
-## Docker Sandbox
-
-## Two models
+## A lot of tradeoffs
 
 - Add boundaries to your local environment vs root in a microVM,
 - Free vs Commercial (basic features are free, but you need to pay to get others),
 - your computer vs a Dockerfile,
-- profiles vs kits (well, no big difference here).
+- local vs cloud (paid option by sbx),
+- profiles (nono) vs kits (sbx) (well, no big difference here).
 
 ## What would my ideal sandbox do?
 
@@ -64,20 +63,21 @@
 
 - I want an allowlist of hosts,
 - Easily configurable,
-- But what about an attacker uploading all of my source code to S3 (I am using S3 in my project)?
+- But what about an attacker uploading all of my source code to s3? I need to whitelist s3, because I am using it in my project?
 
 ## Work with all the tools that I use on my own computer
 
-- Seems straightforward, right?
-- But what about an SSH agent, 1Password or anything that needs a YubiKey?
-- But what about Docker? This is a problem for all kernel-based sandboxes,
-- But what about tools that require SSO?
+- Seems straightforward, right? nono already has them, I can install them for sbx.
+- But what about an SSH agent?
+- But what about 1Password or anything that needs a YubiKey or SSO?
+- But what about Docker? This is a problem for all kernel-based sandboxes.
 
 ## Securely share credentials with the sandbox
 
+- Possibly specify credentials source (for example: 1Password or AWS Secrets Manager),
 - Hide credentials. You shouldn't see them from inside the sandbox.
 - The sandbox will inject them into the requests,
-- But what about SigV4?
+- But what about SigV4 or SSH?
 
 ## Be secure (not possible to escape)
 
@@ -93,6 +93,8 @@
 
 ## Attack modeling
 
+What are you afraid of?
+
 - An agent downloads a compromised package, which steals your credentials,
 - An agent corrupts library in the shared cache so malicious code is executed next time someone else is using this library,
 - An agent does something stupid using your credentials (delete prod database?),
@@ -101,6 +103,6 @@
 ## The future
 
 - sbx would have been nice even before AI,
-- Auto mode is getting better,
+- Auto mode in claude/codex is getting better,
 - But so are attackers,
-- A lot of companies are moving dev environments to the cloud.
+- Maybe it's all pointless, as a lot of companies are moving dev environments to the cloud.
