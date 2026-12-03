@@ -1,66 +1,104 @@
 :root {
-  color-scheme: dark;
-  --night: #15283e;
-  --blue: #a4d5f4;
-  --ice: #e5f1f8;
-  --peach: #ffc795;
-  --r-background-color: var(--night);
-  --r-main-color: var(--ice);
-  --r-link-color: var(--blue);
-  --r-overlay-element-bg-color: 21, 40, 62;
-  --r-overlay-element-fg-color: 229, 241, 248;
+  --paper: #f7f5ec;
+  --ink: #152e29;
+  --green: #346858;
+  --rule: #c9d2c7;
+  --r-background-color: var(--paper);
+  --r-main-color: var(--ink);
+  --r-link-color: var(--green);
 }
-
-.reveal-viewport { background: var(--night); }
+.reveal-viewport { background: var(--paper); }
 .reveal {
-  color: var(--ice);
-  font: 32px/1.36 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  font: 32px/1.32 "Helvetica Neue", Arial, sans-serif;
 }
 .reveal .slides { text-align: left; }
 .reveal .slides section {
   box-sizing: border-box;
-  padding: 28px 76px;
-}
-.reveal h1, .reveal h2, .reveal .slide-number {
-  font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+  padding: 26px 74px;
 }
 .reveal h1, .reveal h2 {
-  color: var(--blue);
+  margin: 0;
   font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1.09;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
   text-wrap: balance;
 }
-.reveal h2 { font-size: 55px; margin: 0 0 32px; }
+.reveal h2 {
+  margin-bottom: 24px;
+  max-width: 34ch;
+  font-size: 55px;
+}
 .reveal h1, .reveal h2:only-child {
+  position: relative;
   max-width: 17ch;
   margin: 0;
   font-size: 80px;
 }
-.reveal h1 { font-size: 108px; color: var(--ice); }
-.reveal h1::after, .reveal h2:only-child::after {
+.reveal h1 {
+  max-width: 12ch;
+  font-size: 112px;
+}
+.reveal h1::before, .reveal h2:only-child::before {
   content: "";
-  display: inline-block;
-  width: 0.48em;
-  height: 0.13em;
-  margin-left: 0.12em;
-  background: var(--peach);
+  display: block;
+  width: 58px;
+  height: 7px;
+  margin-bottom: 32px;
+  background: var(--green);
 }
-.reveal ul { list-style-type: square; padding-left: 1em; margin: 0; }
-.reveal li { padding-left: 0.18em; margin: 0.22em 0; }
-.reveal li::marker { color: var(--blue); font-size: 0.74em; }
-.reveal li p { margin: 0; }
-.reveal blockquote {
-  max-width: 44ch;
+/* Nested boundaries on the opening slide. */
+.reveal section:has(> h1)::after {
+  content: "";
+  position: absolute;
+  right: 100px;
+  top: 50%;
+  width: 186px;
+  height: 186px;
+  transform: translateY(-50%) rotate(-12deg);
+  border: 2px solid var(--green);
+  box-shadow: 16px 16px var(--paper), 16px 16px 0 2px #87aa78,
+              32px 32px var(--paper), 32px 32px 0 2px #548572;
+  background: radial-gradient(circle, #719181 1.5px, transparent 2px) 0 0 / 16px 16px;
+}
+.reveal ul {
+  list-style: none;
+  padding: 0;
   margin: 0;
-  border-left: 5px solid var(--peach);
-  padding-left: 28px;
-  font-size: 39px;
-  line-height: 1.38;
+  border-top: 1px solid var(--rule);
 }
-.reveal .progress { color: var(--peach); height: 3px; }
-.reveal .controls { color: var(--blue); }
+.reveal li {
+  position: relative;
+  padding: 8px 0 8px 36px;
+  border-bottom: 1px solid var(--rule);
+}
+.reveal li::before {
+  content: "";
+  position: absolute;
+  top: 0.88em;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--green);
+}
+.reveal li p { margin: 0; }
+.reveal section > p { margin: 0 0 20px; }
+.reveal blockquote {
+  max-width: 49ch;
+  margin: 0;
+  padding: 8px 0 8px 28px;
+  border-left: 5px solid var(--green);
+  font: 42px/1.3 Georgia, serif;
+}
+.reveal blockquote p { margin: 0; }
+.reveal .progress { color: #638369; height: 3px; }
+.reveal .controls { color: var(--green); }
 .reveal .slide-number {
-  left: 20px; right: auto; bottom: 14px;
-  color: var(--blue); background: transparent; font-size: 14px;
+  left: 20px;
+  right: auto;
+  bottom: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 14px/1.2 Menlo, Consolas, monospace;
 }
+.reveal .slide-number a { text-decoration: none; }
