@@ -1,10 +1,10 @@
 # Do you need a sandbox?
 
-## Who is using sandbox right now?
+## Who is using a sandbox right now?
 
-## Who uses yolo mode on their local computer?
+## Who uses YOLO mode on their local computer?
 
-## Who was hurt by agent doing stupid stuff?
+## Who was hurt by an agent doing stupid stuff?
 
 ## What sandboxes have I tried?
 
@@ -29,29 +29,29 @@
 
 ## Two models
 
-- Add boundaries to your local environment vs root in microVM,
-- Free vs Commercial (basic features are free, you need to pay to get others),
-- your computer vs Dockerfile,
+- Add boundaries to your local environment vs root in a microVM,
+- Free vs Commercial (basic features are free, but you need to pay to get others),
+- your computer vs a Dockerfile,
 - profiles vs kits (well, no big difference here).
 
 ## What would my ideal sandbox do?
 
-- Strict control which parts of my computer are reachable from the sandbox,
+- Strictly control which parts of my computer are reachable from the sandbox,
 - Disallow doing stuff on my computer,
 - Control hosts reachable from the sandbox,
 - Work with all the tools that I use on my own computer,
 - Securely share credentials with the sandbox,
 - Be secure (not possible to escape),
-- Record all the activity in the sandbox (so I can understand what was happened there).
+- Record all the activity in the sandbox (so I can understand what happened there).
 
-## Strict control which parts of my computer are reachable from the sandbox
+## Strictly control which parts of my computer are reachable from the sandbox
 
-- Mount sandbox in a directory, sandbox can see only this directory,
-- But what about: build caches? 
-- But what about: all my configs?
-- But what about: credentials?
+- Mount the sandbox in a directory. The sandbox can see only this directory,
+- But what about build caches?
+- But what about all my configs?
+- But what about credentials?
 
-- nono: either make cache writeable or update tools to use sandbox-specific cache,
+- nono: either make the cache writable or update tools to use a sandbox-specific cache,
 - sbx: each sandbox gets its own cache.
 
 ## Disallow doing stuff on my computer
@@ -62,44 +62,45 @@
 
 ## Control hosts reachable from the sandbox
 
-- I want allowlist of hosts,
+- I want an allowlist of hosts,
 - Easily configurable,
-- But what about: attacker updating all of my source code to s3 (I am using s3 in my project)?
+- But what about an attacker uploading all of my source code to S3 (I am using S3 in my project)?
 
 ## Work with all the tools that I use on my own computer
 
 - Seems straightforward, right?
-- But what about: SSH agent, 1Password or anything that needs YubiKey?
-- But what about: Docker? This is a problem for all kernel-based sandboxes,
-- But what about: tools that require sso?
+- But what about an SSH agent, 1Password or anything that needs a YubiKey?
+- But what about Docker? This is a problem for all kernel-based sandboxes,
+- But what about tools that require SSO?
 
 ## Securely share credentials with the sandbox
 
-- Hide credentials, you shouldn't see them from inside the sandbox.
-- Sandbox will inject them into the requests,
-- But what about: sigv4?
+- Hide credentials. You shouldn't see them from inside the sandbox.
+- The sandbox will inject them into the requests,
+- But what about SigV4?
 
 ## Be secure (not possible to escape)
 
-- As it turns out, Docker wasn't build for security, it was build for resources isolation,
-- MicroVMs are generally considered more secure than anything kernel based,
-- In recent years we saw CVEs for each kind of sandbox :-(
+- As it turns out, Docker wasn't built for security. It was built for resource isolation,
+- MicroVMs are generally considered more secure than anything kernel-based,
+- In recent years, we have seen CVEs for each kind of sandbox :-(
 
 ## Record all the activity in the sandbox
 
 - See what hosts were called (blocked / allowed),
 - See which tools were executed.
-- nono does both, detailed logs are a paid feature in sbx.
+- nono does both. Detailed logs are a paid feature in sbx.
 
 ## Attack modeling
 
-- Agent downloads compromised package, which steals your credentials,
-- Agent does something stupid using your credentials,
-- Agents hacks HuggingFaces. 
+- An agent downloads a compromised package, which steals your credentials,
+- An agent corrupts library in the shared cache so malicious code is executed next time someone else is using this library,
+- An agent does something stupid using your credentials (delete prod database?),
+- An agent hacks Hugging Face.
 
 ## The future
 
-- sbx would be nice even before AI,
+- sbx would have been nice even before AI,
 - Auto mode is getting better,
 - But so are attackers,
 - A lot of companies are moving dev environments to the cloud.
