@@ -2,9 +2,21 @@
 
 ## Who is using a sandbox right now?
 
+<figure class="slide-illustration">
+  <img src="img/sandbox.svg" alt="Sand bucket and shovel outlined in mint glitter">
+</figure>
+
 ## Who uses YOLO mode on their local computer?
 
+<figure class="slide-illustration">
+  <img src="img/skateboarder.svg" alt="Skateboarder performing an ollie, outlined in mint glitter">
+</figure>
+
 ## Who was hurt by an agent doing stupid stuff?
+
+<figure class="slide-illustration">
+  <img src="img/broken-heart.svg" alt="Broken heart outlined in mint glitter">
+</figure>
 
 ## A few options for a sandbox
 
@@ -62,6 +74,8 @@
 ## Control hosts reachable from the sandbox
 
 - I want an allowlist of hosts,
+- But maybe I want to allowlist endpoints as well?
+- Maybe I want to inspect requests and make rules based on that? (nono does that for AWS)
 - Easily configurable,
 - But what about an attacker uploading all of my source code to s3? I need to whitelist s3, because I am using it in my project?
 
